@@ -2,6 +2,7 @@ import { Route, Routes } from '@angular/router';
 
 import { redirectSignedIn, requireBusinessOperations, requireBusinessOwner, requireWorkspace } from './auth.guards';
 import { businessAdmin, superAdmin, Workspace } from './workspaces';
+import { legalPages } from './legal-pages';
 
 const productEditor: Route = {
   title: 'Product Editor | Messenger Support',
@@ -139,6 +140,11 @@ function workspaceRoutes(workspace: Workspace, otherWorkspace: Workspace): Route
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'business-admin/login' },
+  ...legalPages.map(({ path, title }): Route => ({
+    path,
+    title: title + ' | Codxplore',
+    loadComponent: () => import('./legal-page').then(module => module.LegalPage),
+  })),
   ...workspaceRoutes(superAdmin, businessAdmin),
   ...workspaceRoutes(businessAdmin, superAdmin),
   { path: '**', redirectTo: 'business-admin/login' },

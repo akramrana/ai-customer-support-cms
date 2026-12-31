@@ -1,0 +1,86 @@
+<ng-template #links>
+  @for (page of pages; track page.path) {
+    <a [routerLink]="['/', page.path]" routerLinkActive="current" ariaCurrentWhenActive="page">
+      {{ page.title }}
+    </a>
+  }
+</ng-template>
+
+<header>
+  <div class="bar">
+    <strong><span class="brand-mark" aria-hidden="true"></span>Codxplore</strong>
+    <nav aria-label="Legal pages"><ng-container *ngTemplateOutlet="links" /></nav>
+  </div>
+</header>
+
+<main>
+  <div class="label">Messenger sales assistant</div>
+  @switch (path) {
+    @case ('privacy-policy') {
+      <h1>Privacy Policy</h1>
+      <p>When you message a participating business on Facebook Messenger, Codxplore helps that business answer questions and prepare orders.</p>
+
+      <h2>Information we collect</h2>
+      <p>The service records your Messenger identifier, the Facebook Page you contact, messages, replies and timestamps. If you start an order, the record may include your name, phone number, delivery address, selected products and quantities.</p>
+
+      <h2>How Google Gemini processes messages</h2>
+      <p>The assistant sends your message, relevant conversation history and business information to Google Gemini to understand your request, look up products and draft replies. This can include personal details you type in the chat.</p>
+
+      <h2>Who can see your information</h2>
+      <p>The business owner and authorized staff can review conversations and order details to help you, check availability and arrange delivery. The owner must approve every order. Meta also processes messages through Facebook Messenger.</p>
+
+      <h2>Security and retention</h2>
+      <p>The business dashboard uses sign-in and business-specific permissions to restrict access. Avoid sending passwords, payment card numbers or verification codes in chat.</p>
+      <p>The service stores conversations and orders for follow-up and order management. No fixed retention period has been confirmed. You can ask how long a specific record is kept.</p>
+
+      <h2>Your privacy rights</h2>
+      <p>Depending on where you live, you may have rights to access, correct or delete your information or object to its use. Email <a [href]="'mailto:' + email">{{ email }}</a> with your request or follow the <a routerLink="/data-deletion">data deletion instructions</a>.</p>
+    }
+    @case ('terms-of-service') {
+      <h1>Terms of Service</h1>
+      <p>Codxplore provides an AI sales assistant for businesses on Facebook Messenger. It answers product questions, helps customers compare options and collects order details for review.</p>
+
+      <h2>AI replies and order approval</h2>
+      <p>Google Gemini can misunderstand a request or give incorrect information about products, prices or stock. Check important details with the business before relying on a reply.</p>
+      <p><b>Every order requires human approval by the business owner.</b> An AI reply, order summary or customer confirmation alone does not mean the business has accepted an order.</p>
+
+      <h2>Business owner responsibilities</h2>
+      <p>Connect only Pages you are authorized to manage. Keep product details, prices and inventory current. Review customer requests and verify items, totals and delivery details before approving each order.</p>
+      <p>You are responsible for how your business handles customer information, fulfills orders, resolves complaints and complies with applicable laws and platform rules.</p>
+
+      <h2>Acceptable use</h2>
+      <p>Use the service for legitimate sales and support. Do not impersonate others, send spam, promote illegal goods, harass users, access another business’s records or interfere with the service.</p>
+
+      <h2>Third-party services</h2>
+      <p>The assistant depends on Meta’s Facebook Messenger for messaging and Google Gemini for AI processing. Their terms and policies may apply. Changes or outages can interrupt replies or order intake.</p>
+    }
+    @case ('data-deletion') {
+      <h1>Data Deletion</h1>
+      <p>To request deletion of personal information, Messenger conversations or a Codxplore business account, email the contact below. Requests are reviewed manually.</p>
+
+      <aside>
+        <b>Send a deletion request</b>
+        <a [href]="'mailto:' + email + '?subject=Data%20deletion%20request'">{{ email }}</a>
+        Suggested subject — Data deletion request
+      </aside>
+
+      <h2>What to include in your email</h2>
+      <ul>
+        <li><b>Personal information.</b> Name the business or Facebook Page and describe which details you want removed, such as a phone number or address. Include an order reference if available.</li>
+        <li><b>Conversation history.</b> Include your Messenger display name, the Page you contacted and the approximate dates. Specify whether you mean one conversation or all your messages with that business.</li>
+        <li><b>Business account.</b> Write from your registered email if possible. Identify the business and account and state that you want the account deleted.</li>
+      </ul>
+
+      <h2>Verification and scope</h2>
+      <p>You may be asked for more information to verify your identity or authority over an account. Send only what is needed to locate the records. Never email passwords, verification codes or payment card details.</p>
+      <p>Sending an email starts a request. It does not automatically erase data or close an account. For copies held separately by Meta or the business, contact them directly.</p>
+    }
+  }
+</main>
+
+<footer>
+  <div class="bar">
+    <strong>Codxplore</strong>
+    <nav aria-label="Footer legal pages"><ng-container *ngTemplateOutlet="links" /></nav>
+  </div>
+</footer>

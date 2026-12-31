@@ -35,6 +35,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/ai-customer-support-cms/",
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
